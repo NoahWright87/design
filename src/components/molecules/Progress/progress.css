@@ -22,7 +22,7 @@
 .nw-progress-layer--radial .nw-progress-cells--segmented { --angle: calc(360deg / var(--nw-progress-count)); mask-image: repeating-conic-gradient(#000 0deg calc(var(--angle) - min(var(--nw-progress-gap), calc(var(--angle) / 2))), transparent 0 var(--angle)); }
 .nw-progress-caption { grid-area: caption; display: grid; place-items: center; font: 700 var(--text-sm) var(--font-family-mono); text-align: center; }
 .nw-progress-canvas > .nw-progress-caption { position: absolute; inset: 0; pointer-events: none; }
-.nw-progress-caption > span { padding: 0.1em 0.3em; background: var(--background); max-width: 100%; box-sizing: border-box; overflow: hidden; }
+.nw-progress-caption > span { padding: 0.1em 0.3em; max-width: 100%; box-sizing: border-box; overflow: hidden; }
 .nw-progress--label-top { grid-template-areas: "caption" "meter"; }
 .nw-progress--label-bottom { grid-template-areas: "meter" "caption"; }
 .nw-progress--label-left { grid-template-areas: "caption meter"; grid-template-columns: auto minmax(0, 1fr); }
@@ -31,6 +31,6 @@
 @media (prefers-reduced-motion: reduce) { .nw-progress-series { transition: none; } }
 @media (forced-colors: active) {
   .nw-progress-canvas, .nw-progress-layer--radial { border-color: CanvasText; }
-  .nw-progress-cells--track, .nw-progress-caption > span { background: Canvas; }
+  .nw-progress-cells--track { background: Canvas; }
   .nw-progress-series { forced-color-adjust: none; color: Highlight !important; }
 }

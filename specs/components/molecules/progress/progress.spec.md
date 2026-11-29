@@ -45,7 +45,7 @@ Bars share geometry except for axis: horizontal fills grow from the left; vertic
 
 Radial layers occupy disjoint concentric regions, with the first layer innermost and later layers successively outside it. Pie uses an innermost disk surrounded by bands. Ring uses bands throughout, retaining an open center. Each region has its own track, capacity, series, and styling. All series sweep clockwise from twelve o'clock. Segmentation divides every region angularly, or every bar layer along the fill axis.
 
-Single scalar continuous bars and pies use shared split-background text. Rings, segmented controls, and explicit layers use a small background-backed caption for readable labeling across regions, patterns, and gaps. Labels can move outside the canvas; custom decorative content follows the same placement. Hidden labels retain numeric accessibility.
+Single scalar continuous bars and pies use shared split-background text. Rings, segmented controls, and explicit layers use a centered caption with a transparent background, allowing fills, patterns, and gaps to remain visible behind the text. Labels can move outside the canvas; custom decorative content follows the same placement. Hidden labels retain numeric accessibility. Forced-colors mode also keeps the caption background transparent.
 
 The first layer's total controls the default label and endpoint pulse. Full pulses slightly outward, empty slightly inward, with a small opposite-direction settling motion. Pulse begins after the first layer's series movements complete, including both interval boundaries, and is cancelled by interrupted arrivals. Initial and repeated endpoints stay still. Other layers animate independently. Reduced motion updates all geometry immediately and disables pulses. Forced colors use system colors while retaining hatch/outline distinctions.
 
@@ -65,3 +65,4 @@ Storybook's unified Progress stories expose shape, value, segmentation, and labe
 8. Endpoint pulses retain direction, actual-completion timing, and cancellation across multiple moving series.
 9. Reduced-motion and forced-colors behavior apply across all layers and series.
 10. Setting label alone renders that text plus the percentage in any visible label position; custom text overrides visible content, and none/false hides it while preserving the accessible name and numeric values.
+11. Segmented, layered, and ring captions retain transparent backgrounds in normal and forced-colors modes.

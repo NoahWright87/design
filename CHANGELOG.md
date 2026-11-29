@@ -11,7 +11,7 @@ This file documents planned and completed changes for the repository.
 
 ## WIP
 
-- Add one public `Progress` component with horizontal/vertical bar, pie, and ring variants, stacking layers, range-based colors, label controls, segmentation, and completion-timed pulses.
+- Add one public `Progress` component with horizontal/vertical bar, pie, and ring variants, stacking layers, range-based colors, label controls, segmentation, and completion-timed pulses. Keep caption backgrounds transparent, including segmented indicators and forced-colors mode.
 - Add `FlowDiagram` (new organism) with Mermaid-flavored or JSON-shaped flowcharts, moving traffic streams, label pills, piles, tooltips, and reduced-motion fallback.
 - Expand animated controls: compressed hamburger/plus holds and puffs, stateful heart/bookmark/lock/playback feedback, and an animated gallery for all twelve `ToggleIcon` glyph presets.
 - Add `Card` accents and ref/native attribute support for `Input`; improve `SceneFooter` sizing and remove dead code across examples and motion lab types.
