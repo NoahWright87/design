@@ -142,18 +142,20 @@ jobs:
                 return `${P} \`${f}\` ${P} ${suggestions.join(', ') || '`specs/`'} ${P}`;
               }).join('\n');
 
-              body = `${marker}
-## ⚠️ Spec coverage warning
-
-These source files changed in this PR without a corresponding update in \`specs/\`:
-
-${P} Source file ${P} Suggested spec locations ${P}
-${P}-------------|--------------------------|
-${rows}
-
-**To fix:** update the relevant specs and push, or run \`/spec-backfill\` to generate them.
-
-*This warning is informational — it does not block merging.*`;
+              body = [
+                marker,
+                '## ⚠️ Spec coverage warning',
+                '',
+                'These source files changed in this PR without a corresponding update in `specs/`:',
+                '',
+                `${P} Source file ${P} Suggested spec locations ${P}`,
+                `${P}-------------${P}--------------------------${P}`,
+                rows,
+                '',
+                '**To fix:** update the relevant specs and push, or run `/spec-backfill` to generate them.',
+                '',
+                '*This warning is informational — it does not block merging.*',
+              ].join('\n');
             }
 
             // Find the existing bot comment (if any) and update or create

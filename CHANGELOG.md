@@ -29,6 +29,7 @@ This file documents planned and completed changes for the repository.
 - `SceneFooter` skips its empty content row when no slots, bottom strip or children are given, so a small `seaHeight` is honored for scene-only footers.
 - `Input` forwards a `ref` to its field and passes other native attributes through (`spellCheck`, `autoComplete`, `inputMode`, `onKeyDown`, …), composing `onBlur` with required validation.
 - `Card` takes an `accent` color (token or any CSS color) and `accentEdge` (`left` | `top` | `none`): an edge stripe, a surface tint that follows light/dark mode, and `--card-accent` for children to reuse.
+- Fix the spec-check workflow's YAML (its comment text broke out of the script block), so it runs on PRs instead of failing on every push.
 
 ## Version history
 
