@@ -1,0 +1,35 @@
+@property --nw-progress-start { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --nw-progress-end { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.nw-progress { display: grid; grid-template-areas: "meter"; position: relative; width: 100%; gap: 0.5rem; color: var(--foreground); }
+.nw-progress-canvas { grid-area: meter; position: relative; height: 2.5rem; overflow: hidden; border: 3px solid var(--foreground, #000); box-sizing: border-box; --progress-duration: 220ms; }
+.nw-progress--rounded .nw-progress-canvas { border-radius: var(--radius); }
+.nw-progress--BarVertical { width: max-content; }
+.nw-progress--BarVertical .nw-progress-canvas { width: 2.5rem; height: 10rem; justify-self: center; }
+.nw-progress--Pie, .nw-progress--Ring { display: inline-grid; width: max-content; }
+.nw-progress--Pie .nw-progress-canvas, .nw-progress--Ring .nw-progress-canvas { border: 0; border-radius: 50%; }
+.nw-progress-layer, .nw-progress-cells, .nw-progress-series { position: absolute; inset: 0; pointer-events: none; }
+.nw-progress-layer--radial { border-radius: 50%; overflow: hidden; border: 3px solid var(--foreground, #000); box-sizing: border-box; }
+.nw-progress-layer--band { mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--nw-progress-band)), #000 0); }
+.nw-progress-cells--track { background: var(--background); }
+.nw-progress-series { background: currentColor; transition: --nw-progress-start var(--progress-duration) ease-out, --nw-progress-end var(--progress-duration) ease-out; }
+.nw-progress--BarHorizontal .nw-progress-series { left: var(--nw-progress-start); width: calc(var(--nw-progress-end) - var(--nw-progress-start)); right: auto; }
+.nw-progress--BarVertical .nw-progress-series { bottom: var(--nw-progress-start); height: calc(var(--nw-progress-end) - var(--nw-progress-start)); top: auto; }
+.nw-progress-layer--radial .nw-progress-series { border-radius: 50%; mask-image: conic-gradient(transparent 0% var(--nw-progress-start), #000 var(--nw-progress-start) var(--nw-progress-end), transparent var(--nw-progress-end) 100%); }
+.nw-progress-series--hatched { background: repeating-linear-gradient(135deg, currentColor 0 3px, transparent 3px 7px); }
+.nw-progress-series--outline { background: transparent; box-shadow: inset 0 0 0 var(--nw-progress-outline) currentColor; }
+.nw-progress-caption { grid-area: caption; display: grid; place-items: center; font: 700 var(--text-sm) var(--font-family-mono); text-align: center; }
+.nw-progress-canvas > .nw-progress-caption { position: absolute; inset: 0; pointer-events: none; }
+.nw-progress-caption > span { padding: 0.1em 0.3em; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+.nw-progress--BarVertical .nw-progress-canvas > .nw-progress-caption { grid-template-columns: minmax(0, 1fr); }
+.nw-progress--BarVertical .nw-progress-canvas > .nw-progress-caption > span { width: max-content; max-width: none; white-space: nowrap; transform: rotate(-90deg); }
+.nw-progress--label-top { grid-template-areas: "caption" "meter"; }
+.nw-progress--label-bottom { grid-template-areas: "meter" "caption"; }
+.nw-progress--label-left { grid-template-areas: "caption meter"; grid-template-columns: auto minmax(0, 1fr); }
+.nw-progress--label-right { grid-template-areas: "meter caption"; grid-template-columns: minmax(0, 1fr) auto; }
+.nw-progress-values { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .nw-progress-series { transition: none; } }
+@media (forced-colors: active) {
+  .nw-progress-canvas, .nw-progress-layer--radial { border-color: CanvasText; }
+  .nw-progress-cells--track { background: Canvas; }
+  .nw-progress-series { forced-color-adjust: none; color: Highlight !important; }
+}

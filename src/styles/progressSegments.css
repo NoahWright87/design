@@ -1,0 +1,12 @@
+/* Fill cells and their text overlay use identical gap geometry. */
+.nw-progress-segment-mask {
+  --cell: calc((100% + min(var(--nw-progress-gap), calc(50% / var(--nw-progress-count)))) / var(--nw-progress-count));
+  mask-image: repeating-linear-gradient(to right, #000 0 calc(var(--cell) - min(var(--nw-progress-gap), calc(50% / var(--nw-progress-count)))), transparent 0 var(--cell));
+}
+.nw-progress-segment-mask--vertical {
+  mask-image: repeating-linear-gradient(to top, #000 0 calc(var(--cell) - min(var(--nw-progress-gap), calc(50% / var(--nw-progress-count)))), transparent 0 var(--cell));
+}
+.nw-progress-segment-mask--radial {
+  --angle: calc(360deg / var(--nw-progress-count));
+  mask-image: repeating-conic-gradient(#000 0deg calc(var(--angle) - min(var(--nw-progress-gap), calc(var(--angle) / 2))), transparent 0 var(--angle));
+}

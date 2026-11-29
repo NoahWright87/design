@@ -32,6 +32,14 @@ type NativeFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof 
 
 export type InputProps = InputOwnProps & NativeFieldProps;
 
+function isValidEmailAddress(value: string): boolean {
+  if (/\s/.test(value)) return false;
+  const parts = value.split("@");
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  return !!local && !!domain && domain.includes(".") && !domain.startsWith(".") && !domain.endsWith(".");
+}
+
 export const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(function Input({
   label,
   name,
@@ -61,7 +69,7 @@ export const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, In
   const currentValue = isControlled ? value : internalValue;
   const requiredError = required && touched && !currentValue ? "This field is required." : undefined;
   const emailFormatError =
-    type === "email" && touched && !!currentValue && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(currentValue)
+    type === "email" && touched && !!currentValue && !isValidEmailAddress(currentValue)
       ? "Please enter a valid email address."
       : undefined;
   const effectiveError = error ?? requiredError ?? emailFormatError;
