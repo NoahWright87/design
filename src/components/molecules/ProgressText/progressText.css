@@ -14,7 +14,8 @@
   line-height: 1;
 }
 
-.nw-progress-text > span {
+.nw-progress-text > span,
+.nw-progress-text-fill {
   position: absolute;
   inset: 0;
   display: grid;
@@ -32,16 +33,22 @@
   mask-image: conic-gradient(transparent 0deg var(--nw-progress-angle), #000 var(--nw-progress-angle) 360deg);
 }
 
-.nw-progress-text--pie > span:last-child {
+.nw-progress-text--pie .nw-progress-text-fill {
   mask-image: conic-gradient(#000 0deg var(--nw-progress-angle), transparent var(--nw-progress-angle) 360deg);
+}
+
+/* The base copy supplies the track color through every segment gap. */
+.nw-progress-text--pie.nw-progress-text--segmented > span:first-child {
+  mask-image: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nw-progress-text--pie,
-  .nw-progress-text > span { transition: none; }
+  .nw-progress-text > span,
+  .nw-progress-text-fill { transition: none; }
 }
 
 @media (forced-colors: active) {
   .nw-progress-text > span:first-child { color: CanvasText !important; }
-  .nw-progress-text > span:last-child { color: HighlightText !important; }
+  .nw-progress-text-fill { color: HighlightText !important; }
 }

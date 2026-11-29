@@ -5,6 +5,7 @@ import type { ProgressColorRange, ProgressLayer, ProgressShape, ProgressState, P
 import { useProgressPulse } from "../../../atoms/useProgressPulse.js";
 import { ProgressText } from "../ProgressText/index.js";
 import "./progress.css";
+import "../../../styles/progressSegments.css";
 
 export interface ProgressProps {
   /** Accessible name and default visible caption, followed by the percentage. */
@@ -56,7 +57,7 @@ export function Progress({ label, shape = "BarHorizontal", value = 0, min, max =
   const moving = React.useRef<HTMLSpanElement>(null);
   useProgressPulse(root, state, pulse, moving);
   const scalarColors = getProgressColor(scalar.percentage, colorRanges, color, textColor);
-  const split = layers === undefined && count < 2 && !ring && labelPosition === "center" && children === undefined;
+  const split = layers === undefined && !ring && labelPosition === "center" && children === undefined;
   const content = children !== undefined ? typeof children === "function" ? children(state) : children : display;
   const visible = labelPosition !== "none" && (children !== undefined || display !== false);
   const caption = <span className="nw-progress-caption" aria-hidden="true"><span>{content}</span></span>;
@@ -69,14 +70,14 @@ export function Progress({ label, shape = "BarHorizontal", value = 0, min, max =
         return <span key={layer.id} ref={index === 0 ? moving : undefined} data-layer={layer.id}
           className={`nw-progress-layer${radial ? " nw-progress-layer--radial" : ""}${isBand ? " nw-progress-layer--band" : ""}`}
           style={{ inset, "--nw-progress-band": `${band}px`, "--nw-progress-outline": `${Math.min(positive(layer.outlineWidth ?? 3, 3), 20)}px`, opacity: Math.min(1, Math.max(0, Number.isFinite(layer.opacity ?? 1) ? layer.opacity ?? 1 : 1)) } as React.CSSProperties} aria-hidden="true">
-          <span className={`nw-progress-cells${count > 1 ? " nw-progress-cells--segmented" : ""}${radial || index === 0 ? " nw-progress-cells--track" : ""}`}>
+          <span className={`nw-progress-cells${count > 1 ? ` nw-progress-cells--segmented nw-progress-segment-mask${radial ? " nw-progress-segment-mask--radial" : vertical ? " nw-progress-segment-mask--vertical" : ""}` : ""}${radial || index === 0 ? " nw-progress-cells--track" : ""}`}>
             {layer.series.map(series => <span key={series.id} data-series={series.id} data-start={series.start} data-end={series.end}
               className={`nw-progress-series nw-progress-series--${layer.appearance ?? "solid"}`}
               style={{ "--nw-progress-start": `${series.start}%`, "--nw-progress-end": `${series.end}%`, color: series.resolvedColor } as React.CSSProperties} />)}
           </span>
         </span>;
       })}
-      {visible && labelPosition === "center" && (split ? <ProgressText percentage={scalar.percentage} shape={radial ? "pie" : vertical ? "vertical" : "bar"} filledColor={scalarColors.textColor}>{String(display)}</ProgressText> : caption)}
+      {visible && labelPosition === "center" && (split ? <ProgressText percentage={scalar.percentage} shape={radial ? "pie" : vertical ? "vertical" : "bar"} segmented={count > 1} filledColor={scalarColors.textColor}>{String(display)}</ProgressText> : caption)}
     </div>
     {visible && labelPosition !== "center" && caption}
     {layers !== undefined && <span className="nw-progress-values">

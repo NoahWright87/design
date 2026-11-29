@@ -69,6 +69,23 @@ test("label positions and hidden labels preserve numeric accessibility", () => {
     else assert.match(markup, /Charging/);
   }
 });
+test("segmentation preserves centered split-text layout and selected contrast colors", () => {
+  for (const [shape, axis] of [["BarHorizontal", ""], ["BarVertical", "--vertical"], ["Pie", "--radial"]]) {
+    const props = { label: "Charge", value: 65, shape, textColor: "var(--secondary)" };
+    const continuous = render({ ...props, segments: 0 });
+    const segmented = render({ ...props, segments: 10, gap: 5 });
+    for (const markup of [continuous, segmented]) {
+      assert.match(markup, /class="nw-progress-text/);
+      assert.match(markup, /class="nw-progress-text-fill" style="color:var\(--secondary\)/);
+      assert.doesNotMatch(markup, /nw-progress-caption/);
+      assert.equal((markup.match(/>Charge 65%<\/span>/g) ?? []).length, 2);
+    }
+    assert.match(segmented, /nw-progress-text--segmented/);
+    const mask = axis ? `nw-progress-segment-mask nw-progress-segment-mask${axis}` : "nw-progress-segment-mask";
+    assert.ok(segmented.includes(`class="${mask}"><span class="nw-progress-text-fill"`));
+    assert.doesNotMatch(continuous, /nw-progress-text--segmented/);
+  }
+});
 test("the configured label is visible by default and explicit text overrides it", () => {
   for (const shape of ["BarHorizontal", "BarVertical", "Pie", "Ring"]) {
     for (const labelPosition of ["center", "top", "bottom", "left", "right"]) {

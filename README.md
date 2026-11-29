@@ -131,7 +131,9 @@ By default, visible text includes `label` followed by the percentage (for exampl
 `text` accepts a string, a formatter receiving normalized state, or false.
 Decorative `children` can replace visible text, including a render function;
 `className` and `style` support app wrappers. Layered and segmented labels use a
-transparent background so fills, patterns, and gaps stay visible. Every explicit layer and series exposes its
+transparent background so fills, patterns, and gaps stay visible. Scalar bars and
+pies use the same split-color text in continuous and segmented modes, including
+track-colored text over segment gaps. Every explicit layer and series exposes its
 own accessible numeric value.
 
 `size`, `thickness`, and `layerGap` configure radial geometry; `rounded` applies to

@@ -17,9 +17,6 @@
 .nw-progress-layer--radial .nw-progress-series { border-radius: 50%; mask-image: conic-gradient(transparent 0% var(--nw-progress-start), #000 var(--nw-progress-start) var(--nw-progress-end), transparent var(--nw-progress-end) 100%); }
 .nw-progress-series--hatched { background: repeating-linear-gradient(135deg, currentColor 0 3px, transparent 3px 7px); }
 .nw-progress-series--outline { background: transparent; box-shadow: inset 0 0 0 var(--nw-progress-outline) currentColor; }
-.nw-progress-cells--segmented { --cell: calc((100% + min(var(--nw-progress-gap), calc(50% / var(--nw-progress-count)))) / var(--nw-progress-count)); mask-image: repeating-linear-gradient(to right, #000 0 calc(var(--cell) - min(var(--nw-progress-gap), calc(50% / var(--nw-progress-count)))), transparent 0 var(--cell)); }
-.nw-progress--BarVertical .nw-progress-cells--segmented { mask-image: repeating-linear-gradient(to top, #000 0 calc(var(--cell) - min(var(--nw-progress-gap), calc(50% / var(--nw-progress-count)))), transparent 0 var(--cell)); }
-.nw-progress-layer--radial .nw-progress-cells--segmented { --angle: calc(360deg / var(--nw-progress-count)); mask-image: repeating-conic-gradient(#000 0deg calc(var(--angle) - min(var(--nw-progress-gap), calc(var(--angle) / 2))), transparent 0 var(--angle)); }
 .nw-progress-caption { grid-area: caption; display: grid; place-items: center; font: 700 var(--text-sm) var(--font-family-mono); text-align: center; }
 .nw-progress-canvas > .nw-progress-caption { position: absolute; inset: 0; pointer-events: none; }
 .nw-progress-caption > span { padding: 0.1em 0.3em; max-width: 100%; box-sizing: border-box; overflow: hidden; }
