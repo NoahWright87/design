@@ -1,14 +1,14 @@
 @property --nw-progress-start { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
 @property --nw-progress-end { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
 .nw-progress { display: grid; grid-template-areas: "meter"; position: relative; width: 100%; gap: 0.5rem; color: var(--foreground); }
-.nw-progress-canvas { grid-area: meter; position: relative; height: 2.5rem; overflow: hidden; border: 3px solid #171717; box-sizing: border-box; --progress-duration: 220ms; }
+.nw-progress-canvas { grid-area: meter; position: relative; height: 2.5rem; overflow: hidden; border: 3px solid var(--foreground, #000); box-sizing: border-box; --progress-duration: 220ms; }
 .nw-progress--rounded .nw-progress-canvas { border-radius: var(--radius); }
 .nw-progress--BarVertical { width: max-content; }
 .nw-progress--BarVertical .nw-progress-canvas { width: 2.5rem; height: 10rem; justify-self: center; }
 .nw-progress--Pie, .nw-progress--Ring { display: inline-grid; width: max-content; }
 .nw-progress--Pie .nw-progress-canvas, .nw-progress--Ring .nw-progress-canvas { border: 0; border-radius: 50%; }
 .nw-progress-layer, .nw-progress-cells, .nw-progress-series { position: absolute; inset: 0; pointer-events: none; }
-.nw-progress-layer--radial { border-radius: 50%; overflow: hidden; border: 3px solid #171717; box-sizing: border-box; }
+.nw-progress-layer--radial { border-radius: 50%; overflow: hidden; border: 3px solid var(--foreground, #000); box-sizing: border-box; }
 .nw-progress-layer--band { mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--nw-progress-band)), #000 0); }
 .nw-progress-cells--track { background: var(--background); }
 .nw-progress-series { background: currentColor; transition: --nw-progress-start var(--progress-duration) ease-out, --nw-progress-end var(--progress-duration) ease-out; }
