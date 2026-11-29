@@ -11,24 +11,11 @@ This file documents planned and completed changes for the repository.
 
 ## WIP
 
-- Add `FlowDiagram` (new organism): flowcharts from Mermaid-flavored text or JSON-shaped data (with an optional separate layout), whose edges carry color-coded streams of moving dots set in dots per minute, with loose piles for bottlenecks and two-way traffic. Lines, dots and symbols stack in that order; dots get random stable layers; reduced motion shows a still snapshot. No new dependencies.
-
-- `FlowDiagram` labels ride the traffic: one dot per stream becomes a slow label-pill (mark leading, text trailing) that shrinks back before nodes and piles. Hover, click, tap or arrow-key any dot to hold it as a pill with a tooltip. `labelMotion="still"` (forced by reduced motion) puts labels beside their lines instead.
-
-- Add compressed holds and puffs to hamburger and plus/minus, and a center-out selection fill with a full-state pop and smaller empty-state shrink/rebound. Preserve smooth stage handoffs and spring reversals.
-
-- Keep every icon button’s circular surface stationary; animate SVGs for feedback. Add whole-eye closing squish/opening rise with elastic settling, lowering lid and foreshortened lashes; the lock anticipates each action, lifts and swivels around its left post, then transfers arrival momentum into a leftward opening rock or a stronger, longer closing recoil.
-
-- Give heart and bookmark a game-style fill/drain followed by a thump when full or squish when empty, anchored at the bottom. Playback winds up, dashes into the right edge as a tapered triangle, flattens into a tall rectangle, and splits into pause bars with synchronized elastic settling; preserve reversals and reduced motion.
-
-- Replace all twelve `ToggleIcon` glyph presets with animated SVGs and an interactive gallery. Match the Marshmallow Orbit sun/crescent reference and carry its rounded shapes and continuous damped spring across the family, preserving momentum on reversal, reduced motion, the existing API, and synchronized theme controls.
-
+- Add one public `Progress` component with horizontal/vertical bar, pie, and ring variants, stacking layers, range-based colors, label controls, segmentation, and completion-timed pulses. Share split-color text and segment masks, rotate centered vertical-bar labels along the bar, and keep caption backgrounds transparent.
+- Add `FlowDiagram` (new organism) with Mermaid-flavored or JSON-shaped flowcharts, moving traffic streams, label pills, piles, tooltips, and reduced-motion fallback.
+- Expand animated controls: compressed hamburger/plus holds and puffs, stateful heart/bookmark/lock/playback feedback, and an animated gallery for all twelve `ToggleIcon` glyph presets.
+- Add `Card` accents and ref/native attribute support for `Input`; improve `SceneFooter` sizing and remove dead code across examples and motion lab types.
 - Prepare the v1.6.0 minor release: synchronize package and lockfile versions, document installation, and move completed release notes into version history.
-
-- Remove dead code: the unreferenced `HeaderExample`, unused imports in the portfolio site and motion lab types, and unused imports and a `navItems` list in the Header Responsive example story.
-- `SceneFooter` skips its empty content row when no slots, bottom strip or children are given, so a small `seaHeight` is honored for scene-only footers.
-- `Input` forwards a `ref` to its field and passes other native attributes through (`spellCheck`, `autoComplete`, `inputMode`, `onKeyDown`, …), composing `onBlur` with required validation.
-- `Card` takes an `accent` color (token or any CSS color) and `accentEdge` (`left` | `top` | `none`): an edge stripe, a surface tint that follows light/dark mode, and `--card-accent` for children to reuse.
 
 ## Version history
 

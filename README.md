@@ -76,6 +76,83 @@ export function Example() {
 }
 ```
 
+## Progress indicators
+
+Use one `Progress` component with `shape="BarHorizontal" | "BarVertical" | "Pie" | "Ring"`.
+All shapes share normalization, value-based colors, segments, labels, layers, and
+completion-timed endpoint pulses. `segments={0}` or `segments={null}` means continuous.
+
+```tsx
+import { Progress } from "@noahwright/design";
+
+<Progress label="Completion" shape="Ring" value={65} labelPosition="bottom" />
+<Progress label="Health" value={35} colorRanges={[
+  { upTo: 10, color: "var(--danger)" },
+  { upTo: 50, color: "var(--warning)", textColor: "var(--foreground)" },
+  { upTo: 100, color: "var(--confirm)" },
+]} />
+```
+
+Each range is an inclusive upper percentage threshold. It changes the entire
+series' color based on that series' effective value, rather than painting fixed
+color bands along the track.
+
+Layers define styling. Series define sequential amounts within a layer:
+
+```tsx
+<Progress label="Player status" shape="Pie" size={200} labelPosition="bottom"
+  text="Health and shield" layers={[
+    { id: "health", label: "Health", appearance: "solid", series: [
+      { id: "hp", label: "Safe health", value: 75, color: "var(--danger)" },
+      { id: "poison", label: "Pending poison", value: 10, color: "var(--confirm)" },
+    ] },
+    { id: "shield", label: "Shield", appearance: "hatched", series: [
+      { id: "shield", label: "Shield charge", value: 60, color: "var(--primary)" },
+    ] },
+  ]} />
+```
+
+Health occupies 0–75%, poison occupies 75–85%, and 85–100% stays empty.
+The same data works on every shape. Bars overlap styled layers in array order.
+Radial layers are concentric: the first is innermost, subsequent layers surround it.
+Pie has an inner disk; Ring has an open center. Layers support `solid`, `hatched`,
+and `outline` appearances, `opacity`, and `outlineWidth`.
+
+Layers have independent capacities (`max`, defaulting to root max). Series use
+amounts, not endpoints, and may each have their own color ranges. Overflow clips
+later series to remaining capacity; negative/nonfinite amounts consume zero.
+Stable IDs identify layers and series; duplicate IDs use the first entry.
+Explicit `layers` replace the scalar shortcut. The first layer total controls the
+default percentage and endpoint pulse.
+
+Label positions are `center`, `top`, `bottom`, `left`, `right`, or `none`.
+By default, visible text includes `label` followed by the percentage (for example,
+`Health 85%`). Setting `label` updates both the visible text and accessible name.
+`text` accepts a string, a formatter receiving normalized state, or false.
+Decorative `children` can replace visible text, including a render function;
+`className` and `style` support app wrappers. Layered and segmented labels use a
+transparent background so fills, patterns, and gaps stay visible. Scalar bars and
+pies use the same split-color text in continuous and segmented modes, including
+track-colored text over segment gaps. Every explicit layer and series exposes its
+own accessible numeric value.
+Centered vertical-bar text rotates 90 degrees counterclockwise along the bar;
+fill and gap masks stay aligned. Outside labels remain upright.
+
+`size`, `thickness`, and `layerGap` configure radial geometry; `rounded` applies to
+bars. `gap` is pixels for bar segments and degrees for radial segments. All shapes
+support segmentation. Full pulses outward and empty pulses inward after visible
+movement completes; `pulse={false}` disables feedback. Reduced motion disables
+animation. Smooth sweep interpolation uses registered CSS properties in modern browsers.
+
+Applications own timer, XP, poison, damage, and scrolling state. Pure helpers
+`getProgressState`, `getProgressColor`, `getProgressText`, and
+`resolveProgressLayers` are exported alongside the component.
+
+Explore **Components → Molecules → Progress** and **Examples → Progress indicators → Showcase**
+in Storybook (`npm run storybook`). The showcase has six independently editable
+series across three styled layers, per-series color/range controls, presentation
+and label settings, a resolved-value legend, and empty/fill/reset controls.
+
 ## Theming (typed, build-time + runtime toggle)
 
 In your app repo, create a typed `theme.ts`:
