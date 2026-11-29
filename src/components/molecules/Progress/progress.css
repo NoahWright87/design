@@ -20,6 +20,8 @@
 .nw-progress-caption { grid-area: caption; display: grid; place-items: center; font: 700 var(--text-sm) var(--font-family-mono); text-align: center; }
 .nw-progress-canvas > .nw-progress-caption { position: absolute; inset: 0; pointer-events: none; }
 .nw-progress-caption > span { padding: 0.1em 0.3em; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+.nw-progress--BarVertical .nw-progress-canvas > .nw-progress-caption { grid-template-columns: minmax(0, 1fr); }
+.nw-progress--BarVertical .nw-progress-canvas > .nw-progress-caption > span { width: max-content; max-width: none; white-space: nowrap; transform: rotate(-90deg); }
 .nw-progress--label-top { grid-template-areas: "caption" "meter"; }
 .nw-progress--label-bottom { grid-template-areas: "meter" "caption"; }
 .nw-progress--label-left { grid-template-areas: "caption meter"; grid-template-columns: auto minmax(0, 1fr); }

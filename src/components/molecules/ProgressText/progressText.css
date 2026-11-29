@@ -19,10 +19,16 @@
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   white-space: nowrap;
   overflow: hidden;
   transition: clip-path var(--progress-duration, 220ms) ease-out;
+}
+
+.nw-progress-text--vertical .nw-progress-text-glyphs {
+  width: max-content;
+  transform: rotate(-90deg);
 }
 
 .nw-progress-text--pie {

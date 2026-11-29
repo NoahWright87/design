@@ -135,6 +135,8 @@ transparent background so fills, patterns, and gaps stay visible. Scalar bars an
 pies use the same split-color text in continuous and segmented modes, including
 track-colored text over segment gaps. Every explicit layer and series exposes its
 own accessible numeric value.
+Centered vertical-bar text rotates 90 degrees counterclockwise along the bar;
+fill and gap masks stay aligned. Outside labels remain upright.
 
 `size`, `thickness`, and `layerGap` configure radial geometry; `rounded` applies to
 bars. `gap` is pixels for bar segments and degrees for radial segments. All shapes

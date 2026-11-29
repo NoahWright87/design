@@ -43,6 +43,8 @@ Colors respond to each series' own effective percentage. For example, red throug
 
 Bars share geometry except for axis: horizontal fills grow from the left; vertical fills grow from the bottom. Layers overlay in array order, with later layers on top. Solid, diagonal hatch, outline-only, opacity, and outline width distinguish overlapping values.
 
+Centered text in vertical bars rotates a quarter-turn counterclockwise to read along the bar from bottom to top, including continuous, segmented, and layered presentations. Glyphs rotate inside the stationary fill and gap masks, retaining contrast alignment through progress changes. External captions remain upright. Very long text clips at the bar ends.
+
 Radial layers occupy disjoint concentric regions, with the first layer innermost and later layers successively outside it. Pie uses an innermost disk surrounded by bands. Ring uses bands throughout, retaining an open center. Each region has its own track, capacity, series, and styling. All series sweep clockwise from twelve o'clock. Segmentation divides every region angularly, or every bar layer along the fill axis.
 
 Single scalar bars and pies use the same split-background text renderer and layout with or without segmentation. Filled cells use the configured filled-text color; unfilled areas and segment gaps use the track-text color. Fill cells and text share gap geometry, and their percentage boundaries animate together. Segmentation preserves centered alignment, monospace sizing, and single-line clipping. Rings and explicit layers use a centered caption with a transparent background, allowing fills, patterns, and gaps to remain visible behind the text. Labels can move outside the canvas; custom decorative content follows the same placement. Hidden labels retain numeric accessibility. Forced-colors mode uses matching system text colors over cells and gaps while keeping caption backgrounds transparent.
@@ -67,3 +69,4 @@ Storybook's unified Progress stories expose shape, value, segmentation, and labe
 10. Setting label alone renders that text plus the percentage in any visible label position; custom text overrides visible content, and none/false hides it while preserving the accessible name and numeric values.
 11. Segmented, layered, and ring captions retain transparent backgrounds in normal and forced-colors modes.
 12. Scalar segmented bars and pies match continuous text layout and contrast selection, with track-colored text over segment gaps and filled-text color restricted to filled cells.
+13. Centered vertical-bar labels rotate a quarter-turn, remain aligned in both contrast copies, and fit along the bar's length; layer captions use the same direction while outside captions stay upright.
