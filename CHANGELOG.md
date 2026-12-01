@@ -16,6 +16,7 @@ This file documents planned and completed changes for the repository.
 - Expand animated controls: compressed hamburger/plus holds and puffs, stateful heart/bookmark/lock/playback feedback, and an animated gallery for all twelve `ToggleIcon` glyph presets.
 - Add `Card` accents and ref/native attribute support for `Input`; improve `SceneFooter` sizing and remove dead code across examples and motion lab types.
 - Prepare the v1.6.0 minor release: synchronize package and lockfile versions, document installation, and move completed release notes into version history.
+- Fix the spec-check workflow's YAML so it runs on PRs instead of failing on every push.
 
 ## Version history
 
