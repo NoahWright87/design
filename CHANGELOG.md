@@ -17,7 +17,7 @@ This file documents planned and completed changes for the repository.
 - Add `Card` accents and ref/native attribute support for `Input`; improve `SceneFooter` sizing and remove dead code across examples and motion lab types.
 - Prepare the v1.6.0 minor release: synchronize package and lockfile versions, document installation, and move completed release notes into version history.
 - Fix the spec-check workflow's YAML so it runs on PRs instead of failing on every push.
-- Make orange and purple the default palette (light and dark) and export it as `defaultTheme` / `defaultDarkTheme`; a test keeps `theme.css` and the exports in step. Bump to v1.7.0.
+- Make orange and purple the default palette (light and dark) and export it as `defaultTheme` / `defaultDarkTheme` (also from the lightweight `@noahwright/design/palette` entry); a test keeps `theme.css` and the exports in step. Bump to v1.7.0.
 
 ## Version history
 

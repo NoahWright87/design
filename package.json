@@ -23,6 +23,11 @@
       "import": "./dist/index.mjs",
       "default": "./dist/index.mjs"
     },
+    "./palette": {
+      "types": "./dist/palette.d.ts",
+      "import": "./dist/palette.mjs",
+      "default": "./dist/palette.mjs"
+    },
     "./styles.css": "./dist/index.css"
   },
   "scripts": {

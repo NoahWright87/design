@@ -160,10 +160,14 @@ that uses it needs no theme file at all. For places CSS custom properties can't
 reach (generated icons, Open Graph images, canvas), import the same values:
 
 ```ts
-import { defaultTheme, defaultDarkTheme } from "@noahwright/design";
+import { defaultTheme, defaultDarkTheme } from "@noahwright/design/palette";
 
 const orange = defaultTheme.primary; // "#d75b1d"
 ```
+
+`@noahwright/design/palette` holds only the colors, so server code such as a
+Next.js Open Graph image can use it without loading the components. The main
+entry exports the same two objects.
 
 To use different colors, create a typed `theme.ts` with only the tokens you change:
 
