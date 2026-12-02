@@ -24,7 +24,7 @@
       "default": "./dist/index.mjs"
     },
     "./palette": {
-      "types": "./dist/palette.d.ts",
+      "types": "./dist/palette.d.mts",
       "import": "./dist/palette.mjs",
       "default": "./dist/palette.mjs"
     },
