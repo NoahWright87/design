@@ -107,13 +107,13 @@
 }
 
 .nw-modal__action--primary {
-  background: var(--primary, #2563eb);
+  background: var(--primary, #d75b1d);
   color: #fff;
-  border-color: var(--primary, #2563eb);
+  border-color: var(--primary, #d75b1d);
 }
 
 .nw-modal__action--primary:hover {
-  background: color-mix(in srgb, var(--primary, #2563eb) 85%, #000);
+  background: color-mix(in srgb, var(--primary, #d75b1d) 85%, #000);
 }
 
 .nw-modal__action--secondary {

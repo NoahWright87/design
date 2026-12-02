@@ -155,20 +155,25 @@ and label settings, a resolved-value legend, and empty/fill/reset controls.
 
 ## Theming (typed, build-time + runtime toggle)
 
-In your app repo, create a typed `theme.ts`:
+The default palette is orange and purple, in light and dark modes, so a site
+that uses it needs no theme file at all. For places CSS custom properties can't
+reach (generated icons, Open Graph images, canvas), import the same values:
+
+```ts
+import { defaultTheme, defaultDarkTheme } from "@noahwright/design";
+
+const orange = defaultTheme.primary; // "#d75b1d"
+```
+
+To use different colors, create a typed `theme.ts` with only the tokens you change:
 
 ```ts
 // theme.ts
 import type { Theme } from "@noahwright/design";
 
 export const theme: Theme = {
-  foreground: "#111111",
-  background: "#ffffff",
   primary: "#2563eb",
   secondary: "#9333ea",
-  confirm: "#16a34a",
-  danger: "#dc2626",
-  overlay: "rgba(15, 23, 42, 0.6)",
 };
 ```
 

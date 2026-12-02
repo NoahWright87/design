@@ -340,8 +340,8 @@
 }
 
 .portfolio-about__testimonial {
-  background: color-mix(in srgb, var(--primary, #2563eb) 6%, var(--background, #fff));
-  border-left: 3px solid var(--primary, #2563eb);
+  background: color-mix(in srgb, var(--primary, #d75b1d) 6%, var(--background, #fff));
+  border-left: 3px solid var(--primary, #d75b1d);
   border-radius: var(--radius, 4px);
   padding: var(--spacing-lg, 32px) var(--spacing-md, 16px);
   display: flex;
@@ -407,18 +407,18 @@
 }
 
 .portfolio-projects__filter-chip:hover {
-  background: color-mix(in srgb, var(--primary, #2563eb) 10%, transparent);
-  border-color: var(--primary, #2563eb);
+  background: color-mix(in srgb, var(--primary, #d75b1d) 10%, transparent);
+  border-color: var(--primary, #d75b1d);
 }
 
 .portfolio-projects__filter-chip--active {
-  background: var(--primary, #2563eb);
-  border-color: var(--primary, #2563eb);
+  background: var(--primary, #d75b1d);
+  border-color: var(--primary, #d75b1d);
   color: var(--background, #fff);
 }
 
 .portfolio-projects__filter-chip:focus-visible {
-  outline: 2px solid var(--primary, #2563eb);
+  outline: 2px solid var(--primary, #d75b1d);
   outline-offset: 2px;
 }
 
@@ -544,7 +544,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--primary, #2563eb);
+  color: var(--primary, #d75b1d);
   font-family: inherit;
   font-size: var(--text-sm, 0.875rem);
   padding: 0;
@@ -557,7 +557,7 @@
 }
 
 .portfolio-resume__expand-btn:focus-visible {
-  outline: 2px solid var(--primary, #2563eb);
+  outline: 2px solid var(--primary, #d75b1d);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -618,9 +618,9 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--primary, #2563eb);
+    background: var(--primary, #d75b1d);
     border: 2px solid var(--background, #fff);
-    box-shadow: 0 0 0 2px var(--primary, #2563eb);
+    box-shadow: 0 0 0 2px var(--primary, #d75b1d);
     transform: translateX(-50%);
   }
 }
@@ -676,7 +676,7 @@
 /* Portfolio Footer */
 .portfolio-site .nw-footer {
   height: auto;
-  background: var(--primary, #2563eb);
+  background: var(--primary, #d75b1d);
   color: white;
 }
 

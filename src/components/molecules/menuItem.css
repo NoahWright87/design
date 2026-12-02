@@ -21,7 +21,7 @@
 }
 
 .nw-menu-item[aria-current="page"] {
-  color: var(--primary, #2563eb);
+  color: var(--primary, #d75b1d);
   font-weight: 600;
 }
 
