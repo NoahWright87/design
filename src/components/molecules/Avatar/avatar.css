@@ -4,7 +4,7 @@
   justify-content: center;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--background, #fff);
+  background: var(--background, #f2e3f1);
   color: var(--foreground, #000);
   border: 1px solid currentColor;
   padding: 0;

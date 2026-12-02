@@ -4,7 +4,7 @@
 }
 
 .nw-menu__trigger {
-  background: var(--background, #fff);
+  background: var(--background, #f2e3f1);
   border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   padding: 8px 10px;
   color: var(--foreground, #000);
@@ -23,7 +23,7 @@
 .nw-menu__panel {
   position: absolute;
   min-width: 200px;
-  background: var(--background, #fff);
+  background: var(--background, #f2e3f1);
   color: var(--foreground, #000);
   border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   border-radius: 12px;

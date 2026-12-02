@@ -17,7 +17,7 @@
 .nw-menu-item:hover,
 .nw-menu-item:focus-visible {
   outline: none;
-  background: color-mix(in srgb, var(--foreground, #000) 6%, var(--background, #fff));
+  background: color-mix(in srgb, var(--foreground, #000) 6%, var(--background, #f2e3f1));
 }
 
 .nw-menu-item[aria-current="page"] {
