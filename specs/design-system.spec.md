@@ -11,6 +11,7 @@ This design system is built for personal use and reflects specific preferences a
 - [Button component](components/molecules/button/button.spec.md)
 - [Header component](components/organisms/header/header.spec.md)
 - [Showcase example](examples/showcase.spec.md)
+- [Theme color tokens](styles/theme.spec.md)
 
 ## Contract
 

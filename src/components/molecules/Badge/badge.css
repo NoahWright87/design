@@ -44,12 +44,12 @@
 }
 
 .nw-badge--primary {
-  background-color: var(--primary, #0066cc);
+  background-color: var(--primary, #d75b1d);
   color: #fff;
 }
 
 .nw-badge--secondary {
-  background-color: var(--secondary, #6c757d);
+  background-color: var(--secondary, #6e356a);
   color: #fff;
 }
 
