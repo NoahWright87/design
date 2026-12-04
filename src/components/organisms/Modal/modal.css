@@ -18,7 +18,7 @@
 
 .nw-modal__container {
   position: relative;
-  background: var(--background, #fff);
+  background: var(--background, #f2e3f1);
   color: var(--foreground, #000);
   border-radius: 16px;
   box-shadow: 0 24px 64px rgba(0,0,0,0.15);
@@ -107,13 +107,13 @@
 }
 
 .nw-modal__action--primary {
-  background: var(--primary, #2563eb);
+  background: var(--primary, #d75b1d);
   color: #fff;
-  border-color: var(--primary, #2563eb);
+  border-color: var(--primary, #d75b1d);
 }
 
 .nw-modal__action--primary:hover {
-  background: color-mix(in srgb, var(--primary, #2563eb) 85%, #000);
+  background: color-mix(in srgb, var(--primary, #d75b1d) 85%, #000);
 }
 
 .nw-modal__action--secondary {

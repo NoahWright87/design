@@ -36,11 +36,13 @@
 
 :root {
   /* Colors */
-  --foreground: #111111;
-  --background: #ffffff;
-  --primary: #2563eb;
+  /* Orange and purple: the Noahsoft palette. Keep in step with
+     src/styles/palette.ts (tests/palette.test.mjs checks they match). */
+  --foreground: #2a1328;
+  --background: #f2e3f1;
+  --primary: #d75b1d;
   --warning: #eab308;
-  --secondary: #9333ea;
+  --secondary: #6e356a;
   --confirm: #16a34a;
   --danger: #dc2626;
   --overlay: rgba(15, 23, 42, 0.6);
@@ -100,11 +102,11 @@
 
 :root[data-theme="dark"] {
   /* Colors */
-  --foreground: #e5e7eb;
-  --background: #0b1120;
-  --primary: #60a5fa;
+  --foreground: #f2e3f1;
+  --background: #1a0a18;
+  --primary: #e8773a;
   --warning: #facc15;
-  --secondary: #c084fc;
+  --secondary: #a05a9c;
   --confirm: #22c55e;
   --danger: #f87171;
   --overlay: rgba(0, 0, 0, 0.65);

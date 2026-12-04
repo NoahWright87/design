@@ -1,6 +1,6 @@
 {
   "name": "@noahwright/design",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Noah Wright's React design system. Learning in public; use at your own risk.",
   "license": "MIT",
   "private": false,
@@ -22,6 +22,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "default": "./dist/index.mjs"
+    },
+    "./palette": {
+      "types": "./dist/palette.d.mts",
+      "import": "./dist/palette.mjs",
+      "default": "./dist/palette.mjs"
     },
     "./styles.css": "./dist/index.css"
   },

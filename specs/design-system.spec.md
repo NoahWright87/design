@@ -56,7 +56,7 @@ The UI feels *on the user's side* — a recoverable experience, not a punishing 
 Atoms are immutable design values with no props and no variation. They define the shared vocabulary: color roles, spacing presets, typography scales, motion timing, radii, and shadows.
 
 Current atoms:
-- **Color tokens** — semantic roles: foreground, background, primary, secondary, confirm, danger, warning, overlay. Warning defaults to yellow in light and dark themes and is configurable through `Theme.warning`.
+- **Color tokens** — semantic roles: foreground, background, primary, secondary, confirm, danger, warning, overlay. Warning defaults to yellow in light and dark themes and is configurable through `Theme.warning`. The default palette is orange and purple: an orange primary, a plum secondary, and deep plum text on a pale lavender background in light mode; a brighter orange and a lighter plum with lavender text on a near-black plum background in dark mode. The same values are exported as plain strings (`defaultTheme`, `defaultDarkTheme`) for places that cannot read CSS custom properties, and they always match the stylesheet.
 - **Spacing** — a scale of named size presets used for padding, margin, and gap.
 - **Typography** — font families (body, heading, and monospace) plus font size, weight, and line height presets. Body text uses the system sans-serif stack and code uses the system monospace stack. Headings use [Wright Sans](atoms/wright-sans.spec.md), the system's signature typeface, which ships inside the package in Regular, SemiBold, Bold, and Black; characters it lacks fall back to the body font. Each family is overridable per site through the theme.
 - **Motion** — timing and easing token presets.
@@ -100,3 +100,4 @@ All specs in `specs/components/` and `specs/examples/` are the source of truth f
 2. Specs and tests reference this taxonomy when authoring and reviewing changes.
 3. Atoms are documented as non-rendering primitives that export no UI.
 4. The warning token resolves to yellow defaults in both themes and accepts a typed theme override.
+5. With no theme overrides, primary resolves to orange and secondary to purple in both themes, and the exported default palettes match the stylesheet values exactly.

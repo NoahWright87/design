@@ -1,7 +1,9 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  // WHY: palette is its own entry so server code (OG images, icons) can read
+  // the default colors without loading the React components.
+  entry: { index: "src/index.ts", palette: "src/styles/palette.ts" },
   format: ["esm"],
   dts: true,
   sourcemap: true,

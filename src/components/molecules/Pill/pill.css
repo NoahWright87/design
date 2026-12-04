@@ -126,7 +126,7 @@
   transform: translateX(-50%);
   white-space: nowrap;
   background: var(--foreground, #000);
-  color: var(--background, #fff);
+  color: var(--background, #f2e3f1);
   padding: 4px 10px;
   border-radius: 8px;
   font-size: var(--text-sm, 0.875rem);

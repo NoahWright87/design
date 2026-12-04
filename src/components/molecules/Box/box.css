@@ -43,8 +43,8 @@
 .nw-box--shadow-lg { box-shadow: var(--shadow-lg, 0 8px 32px rgba(0,0,0,0.15)); }
 
 /* Background */
-.nw-box--bg-background  { background-color: var(--background, #fff); color: var(--foreground, #000); }
-.nw-box--bg-foreground  { background-color: var(--foreground, #000); color: var(--background, #fff); }
+.nw-box--bg-background  { background-color: var(--background, #f2e3f1); color: var(--foreground, #000); }
+.nw-box--bg-foreground  { background-color: var(--foreground, #000); color: var(--background, #f2e3f1); }
 .nw-box--bg-primary     { background-color: var(--primary, #0066cc); color: #fff; }
 .nw-box--bg-secondary   { background-color: var(--secondary, #6c757d); color: #fff; }
 .nw-box--bg-confirm     { background-color: var(--confirm, #28a745); color: #fff; }
