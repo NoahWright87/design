@@ -18,6 +18,7 @@ This file documents planned and completed changes for the repository.
 - Prepare the v1.6.0 minor release: synchronize package and lockfile versions, document installation, and move completed release notes into version history.
 - Fix the spec-check workflow's YAML so it runs on PRs instead of failing on every push.
 - Make orange and purple the default palette (light and dark) and export it as `defaultTheme` / `defaultDarkTheme` (also from the lightweight `@noahwright/design/palette` entry); a test keeps `theme.css` and the exports in step. Bump to v1.7.0. Component fallbacks now use the same palette, with theme and component styling specs.
+- Accept React 19 as a peer (`^18.2.0 || ^19.0.0`), so React 19 apps install without `--legacy-peer-deps`.
 
 ## Version history
 
