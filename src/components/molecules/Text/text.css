@@ -50,8 +50,8 @@
 }
 
 .nw-text__copy-btn:hover {
-  color: var(--primary, #3b82f6);
-  border-color: var(--primary, #3b82f6);
+  color: var(--primary, #d75b1d);
+  border-color: var(--primary, #d75b1d);
 }
 
 .nw-text__copy-btn--copied {

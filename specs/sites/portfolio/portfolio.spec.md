@@ -10,6 +10,7 @@ The Personal Portfolio Site is a multi-page example mini-website composed entire
 - [Resume Page](portfolio/resume.spec.md)
 - [Contact Page](portfolio/contact.spec.md)
 - [Nonsense Atom](../../atoms/nonsense.spec.md)
+- [Theme color tokens](../../styles/theme.spec.md)
 
 ## Contract
 
@@ -24,6 +25,7 @@ A five-page site viewable as Storybook stories or as a standalone site launched 
 - All text content (except the copyright notice and technology credits) comes from the Nonsense Atom.
 - The site uses only design system components; no custom HTML or external libraries.
 - The site is fully responsive across mobile, tablet, and desktop viewports.
+- The site's colors come from the theme tokens, so it shows the default orange and purple palette in both modes. Where its stylesheet gives a fallback for primary or background, the fallback is the default light palette's value.
 
 ## Behavior
 
