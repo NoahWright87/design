@@ -117,7 +117,7 @@
 }
 
 .nw-modal__action--secondary {
-  background: var(--background, #f5f5f5);
+  background: var(--background, #f2e3f1);
   color: var(--foreground, #000);
   border-color: color-mix(in srgb, currentColor 18%, transparent);
 }

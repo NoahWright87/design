@@ -16,7 +16,7 @@
 }
 
 .nw-breadcrumbs__link {
-  color: var(--primary, #0066cc);
+  color: var(--primary, #d75b1d);
   text-decoration: none;
   transition: color var(--duration-fast, 120ms) ease,
               text-decoration-color var(--duration-fast, 120ms) ease;

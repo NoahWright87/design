@@ -44,7 +44,7 @@
 }
 
 .nw-card--link:focus-visible {
-  outline: 2px solid var(--primary, #3b82f6);
+  outline: 2px solid var(--primary, #d75b1d);
   outline-offset: 2px;
 }
 

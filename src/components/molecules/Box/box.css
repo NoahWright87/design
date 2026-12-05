@@ -45,7 +45,7 @@
 /* Background */
 .nw-box--bg-background  { background-color: var(--background, #f2e3f1); color: var(--foreground, #000); }
 .nw-box--bg-foreground  { background-color: var(--foreground, #000); color: var(--background, #f2e3f1); }
-.nw-box--bg-primary     { background-color: var(--primary, #0066cc); color: #fff; }
-.nw-box--bg-secondary   { background-color: var(--secondary, #6c757d); color: #fff; }
+.nw-box--bg-primary     { background-color: var(--primary, #d75b1d); color: #fff; }
+.nw-box--bg-secondary   { background-color: var(--secondary, #6e356a); color: #fff; }
 .nw-box--bg-confirm     { background-color: var(--confirm, #28a745); color: #fff; }
 .nw-box--bg-danger      { background-color: var(--danger, #dc3545); color: #fff; }
